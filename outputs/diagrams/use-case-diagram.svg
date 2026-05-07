@@ -1,0 +1,322 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="1440" viewBox="0 0 2560 1440">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+      </marker>
+      <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.12"/>
+      </filter>
+    </defs>
+    <rect width="2560" height="1440" fill="#f8fafc"/>
+    <rect x="36" y="36" width="2488" height="1368" rx="34" fill="#ffffff" stroke="#e2e8f0" stroke-width="3" filter="url(#softShadow)"/>
+    <text  x="1280" y="90" text-anchor="middle" font-size="40" font-weight="850" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1280" dy="0">Use Case Diagram - Global Hotel Reservation Engine</tspan></text>
+    <text  x="1280" y="130" text-anchor="middle" font-size="22" font-weight="500" fill="#475569" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1280" dy="0">Guest discovery, verified booking, cancellation, admin management, reports, SQL Server and MongoDB catalog flows</tspan></text>
+
+    <rect x="335" y="170" width="1885" height="1165" rx="28" fill="#f8fafc" stroke="#94a3b8" stroke-width="2.5" opacity="1" stroke-dasharray="10 8"/>
+    <text  x="1278" y="204" text-anchor="middle" font-size="24" font-weight="800" fill="#334155" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1278" dy="0">System Boundary</tspan></text>
+  
+
+    <g>
+      <circle cx="165" cy="293" r="24" fill="#ffffff" stroke="#2563eb" stroke-width="5"/>
+      <line x1="165" y1="317" x2="165" y2="379" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+      <line x1="127" y1="341" x2="203" y2="341" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+      <line x1="165" y1="379" x2="133" y2="433" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+      <line x1="165" y1="379" x2="197" y2="433" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+      <rect x="47" y="449" width="236" height="66" rx="16" fill="#ffffff" stroke="#2563eb" stroke-width="2" opacity="1" />
+      <text  x="165" y="482" text-anchor="middle" font-size="24" font-weight="700" fill="#111827" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="165" dy="0">Guest / Visitor</tspan></text>
+    </g>
+
+    <g>
+      <circle cx="165" cy="728" r="24" fill="#ffffff" stroke="#7c3aed" stroke-width="5"/>
+      <line x1="165" y1="752" x2="165" y2="814" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/>
+      <line x1="127" y1="776" x2="203" y2="776" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/>
+      <line x1="165" y1="814" x2="133" y2="868" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/>
+      <line x1="165" y1="814" x2="197" y2="868" stroke="#7c3aed" stroke-width="5" stroke-linecap="round"/>
+      <rect x="47" y="884" width="236" height="66" rx="16" fill="#ffffff" stroke="#7c3aed" stroke-width="2" opacity="1" />
+      <text  x="165" y="902" text-anchor="middle" font-size="24" font-weight="700" fill="#111827" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="165" dy="0">Authenticated</tspan><tspan x="165" dy="30">Customer</tspan></text>
+    </g>
+
+    <g>
+      <circle cx="2395" cy="328" r="24" fill="#ffffff" stroke="#dc2626" stroke-width="5"/>
+      <line x1="2395" y1="352" x2="2395" y2="414" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+      <line x1="2357" y1="376" x2="2433" y2="376" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+      <line x1="2395" y1="414" x2="2363" y2="468" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+      <line x1="2395" y1="414" x2="2427" y2="468" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+      <rect x="2277" y="484" width="236" height="66" rx="16" fill="#ffffff" stroke="#dc2626" stroke-width="2" opacity="1" />
+      <text  x="2395" y="517" text-anchor="middle" font-size="24" font-weight="700" fill="#111827" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="2395" dy="0">Admin</tspan></text>
+    </g>
+
+    <g>
+      <circle cx="2395" cy="803" r="24" fill="#ffffff" stroke="#d97706" stroke-width="5"/>
+      <line x1="2395" y1="827" x2="2395" y2="889" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+      <line x1="2357" y1="851" x2="2433" y2="851" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+      <line x1="2395" y1="889" x2="2363" y2="943" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+      <line x1="2395" y1="889" x2="2427" y2="943" stroke="#d97706" stroke-width="5" stroke-linecap="round"/>
+      <rect x="2277" y="959" width="236" height="66" rx="16" fill="#ffffff" stroke="#d97706" stroke-width="2" opacity="1" />
+      <text  x="2395" y="977" text-anchor="middle" font-size="24" font-weight="700" fill="#111827" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="2395" dy="0">Email OTP</tspan><tspan x="2395" dy="30">Service</tspan></text>
+    </g>
+
+    <g>
+      <circle cx="2395" cy="1093" r="24" fill="#ffffff" stroke="#059669" stroke-width="5"/>
+      <line x1="2395" y1="1117" x2="2395" y2="1179" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+      <line x1="2357" y1="1141" x2="2433" y2="1141" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+      <line x1="2395" y1="1179" x2="2363" y2="1233" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+      <line x1="2395" y1="1179" x2="2427" y2="1233" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
+      <rect x="2277" y="1249" width="236" height="66" rx="16" fill="#ffffff" stroke="#059669" stroke-width="2" opacity="1" />
+      <text  x="2395" y="1267" text-anchor="middle" font-size="24" font-weight="700" fill="#111827" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="2395" dy="0">Payment Gateway</tspan><tspan x="2395" dy="30">Sandbox</tspan></text>
+    </g>
+
+    <g>
+      <rect x="400" y="235" width="480" height="350" rx="22" fill="#ffffff" stroke="#2563eb" stroke-width="2.5" opacity="1" />
+      <rect x="400" y="235" width="480" height="54" rx="22" fill="#2563eb" opacity="0.12"/>
+      <text  x="424" y="270" text-anchor="start" font-size="25" font-weight="800" fill="#2563eb" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="424" dy="0">Guest Discovery</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="535" cy="330" rx="107.5" ry="40" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="441.5" cy="330" rx="4" ry="30" fill="#2563eb" opacity="0.85"/>
+      <text  x="535" y="330" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="535" dy="0">Browse homepage</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="745" cy="330" rx="107.5" ry="40" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="651.5" cy="330" rx="4" ry="30" fill="#2563eb" opacity="0.85"/>
+      <text  x="745" y="330" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="745" dy="0">View all hotels</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="535" cy="450" rx="110" ry="44" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="439" cy="450" rx="4" ry="34" fill="#2563eb" opacity="0.85"/>
+      <text  x="535" y="436.25" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="535" dy="0">Search stays by dates</tspan><tspan x="535" dy="27.5">and guests</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="745" cy="450" rx="110" ry="44" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="649" cy="450" rx="4" ry="34" fill="#2563eb" opacity="0.85"/>
+      <text  x="745" y="450" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="745" dy="0">View stay detail</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="640" cy="545" rx="157.5" ry="39" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="496.5" cy="545" rx="4" ry="29" fill="#2563eb" opacity="0.85"/>
+      <text  x="640" y="531.25" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="640" dy="0">Compare catalog tags,</tspan><tspan x="640" dy="27.5">images, amenities</tspan></text>
+    </g>
+
+    <g>
+      <rect x="400" y="650" width="480" height="350" rx="22" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5" opacity="1" />
+      <rect x="400" y="650" width="480" height="54" rx="22" fill="#7c3aed" opacity="0.12"/>
+      <text  x="424" y="685" text-anchor="start" font-size="25" font-weight="800" fill="#7c3aed" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="424" dy="0">Account</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="535" cy="740" rx="107.5" ry="39" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="441.5" cy="740" rx="4" ry="29" fill="#7c3aed" opacity="0.85"/>
+      <text  x="535" y="740" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="535" dy="0">Register account</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="745" cy="740" rx="107.5" ry="39" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="651.5" cy="740" rx="4" ry="29" fill="#7c3aed" opacity="0.85"/>
+      <text  x="745" y="740" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="745" dy="0">Login</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="535" cy="860" rx="110" ry="43" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="439" cy="860" rx="4" ry="33" fill="#7c3aed" opacity="0.85"/>
+      <text  x="535" y="860" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="535" dy="0">View or update profile</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="745" cy="860" rx="110" ry="43" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="649" cy="860" rx="4" ry="33" fill="#7c3aed" opacity="0.85"/>
+      <text  x="745" y="860" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="745" dy="0">Change password</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="640" cy="965" rx="157.5" ry="39" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="496.5" cy="965" rx="4" ry="29" fill="#7c3aed" opacity="0.85"/>
+      <text  x="640" y="951.25" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="640" dy="0">Request and confirm</tspan><tspan x="640" dy="27.5">email OTP</tspan></text>
+    </g>
+
+    <g>
+      <rect x="960" y="235" width="535" height="655" rx="22" fill="#ffffff" stroke="#0f766e" stroke-width="2.5" opacity="1" />
+      <rect x="960" y="235" width="535" height="54" rx="22" fill="#0f766e" opacity="0.12"/>
+      <text  x="984" y="270" text-anchor="start" font-size="25" font-weight="800" fill="#0f766e" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="984" dy="0">Booking</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1118" cy="330" rx="122.5" ry="39" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1009.5" cy="330" rx="4" ry="29" fill="#0f766e" opacity="0.85"/>
+      <text  x="1118" y="330" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1118" dy="0">Manual room-type tab</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1340" cy="330" rx="122.5" ry="39" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1231.5" cy="330" rx="4" ry="29" fill="#0f766e" opacity="0.85"/>
+      <text  x="1340" y="330" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1340" dy="0">Smart Stay Bundle</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1118" cy="455" rx="122.5" ry="44" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1009.5" cy="455" rx="4" ry="34" fill="#0f766e" opacity="0.85"/>
+      <text  x="1118" y="441.25" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1118" dy="0">Select room types and</tspan><tspan x="1118" dy="27.5">quantities</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1340" cy="455" rx="122.5" ry="44" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1231.5" cy="455" rx="4" ry="34" fill="#0f766e" opacity="0.85"/>
+      <text  x="1340" y="441.25" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1340" dy="0">Select paid add-on</tspan><tspan x="1340" dy="27.5">services</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1118" cy="590" rx="122.5" ry="44" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1009.5" cy="590" rx="4" ry="34" fill="#0f766e" opacity="0.85"/>
+      <text  x="1118" y="576.25" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1118" dy="0">Review pre-payment</tspan><tspan x="1118" dy="27.5">popup</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1340" cy="590" rx="122.5" ry="44" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1231.5" cy="590" rx="4" ry="34" fill="#0f766e" opacity="0.85"/>
+      <text  x="1340" y="576.25" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1340" dy="0">Create single or batch</tspan><tspan x="1340" dy="27.5">booking</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1118" cy="735" rx="122.5" ry="46" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1009.5" cy="735" rx="4" ry="36" fill="#0f766e" opacity="0.85"/>
+      <text  x="1118" y="721.25" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1118" dy="0">Availability lock and</tspan><tspan x="1118" dy="27.5">server price</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1340" cy="735" rx="122.5" ry="46" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1231.5" cy="735" rx="4" ry="36" fill="#0f766e" opacity="0.85"/>
+      <text  x="1340" y="721.25" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1340" dy="0">Snapshot purchased</tspan><tspan x="1340" dy="27.5">add-ons</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1230" cy="850" rx="155" ry="39" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1089" cy="850" rx="4" ry="29" fill="#0f766e" opacity="0.85"/>
+      <text  x="1230" y="836.25" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1230" dy="0">Open sandbox payment</tspan><tspan x="1230" dy="27.5">handoff</tspan></text>
+    </g>
+
+    <g>
+      <rect x="960" y="955" width="535" height="320" rx="22" fill="#ffffff" stroke="#ea580c" stroke-width="2.5" opacity="1" />
+      <rect x="960" y="955" width="535" height="54" rx="22" fill="#ea580c" opacity="0.12"/>
+      <text  x="984" y="990" text-anchor="start" font-size="25" font-weight="800" fill="#ea580c" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="984" dy="0">Customer After Booking</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1118" cy="1050" rx="122.5" ry="41" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1009.5" cy="1050" rx="4" ry="31" fill="#ea580c" opacity="0.85"/>
+      <text  x="1118" y="1050" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1118" dy="0">View booking history</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1340" cy="1050" rx="122.5" ry="41" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1231.5" cy="1050" rx="4" ry="31" fill="#ea580c" opacity="0.85"/>
+      <text  x="1340" y="1036.25" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1340" dy="0">Request cancellation</tspan><tspan x="1340" dy="27.5">quote and OTP</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1118" cy="1180" rx="122.5" ry="41" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1009.5" cy="1180" rx="4" ry="31" fill="#ea580c" opacity="0.85"/>
+      <text  x="1118" y="1166.25" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1118" dy="0">Confirm cancellation</tspan><tspan x="1118" dy="27.5">OTP</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1340" cy="1180" rx="122.5" ry="41" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1231.5" cy="1180" rx="4" ry="31" fill="#ea580c" opacity="0.85"/>
+      <text  x="1340" y="1166.25" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1340" dy="0">Persist fee and</tspan><tspan x="1340" dy="27.5">cancelled status</tspan></text>
+    </g>
+
+    <g>
+      <rect x="1585" y="235" width="560" height="1040" rx="22" fill="#ffffff" stroke="#dc2626" stroke-width="2.5" opacity="1" />
+      <rect x="1585" y="235" width="560" height="54" rx="22" fill="#dc2626" opacity="0.12"/>
+      <text  x="1609" y="270" text-anchor="start" font-size="25" font-weight="800" fill="#dc2626" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1609" dy="0">Admin Management</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1725" cy="330" rx="125" ry="43" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1614" cy="330" rx="4" ry="33" fill="#dc2626" opacity="0.85"/>
+      <text  x="1725" y="330" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1725" dy="0">Dashboard overview</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1995" cy="330" rx="125" ry="43" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1884" cy="330" rx="4" ry="33" fill="#dc2626" opacity="0.85"/>
+      <text  x="1995" y="316.25" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1995" dy="0">Manage hotels and</tspan><tspan x="1995" dy="27.5">Mongo catalog</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1725" cy="455" rx="125" ry="43" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1614" cy="455" rx="4" ry="33" fill="#dc2626" opacity="0.85"/>
+      <text  x="1725" y="441.25" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1725" dy="0">Manage rooms, rates,</tspan><tspan x="1725" dy="27.5">capacity</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1995" cy="455" rx="125" ry="43" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1884" cy="455" rx="4" ry="33" fill="#dc2626" opacity="0.85"/>
+      <text  x="1995" y="441.25" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1995" dy="0">Manage customer</tspan><tspan x="1995" dy="27.5">accounts</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1725" cy="585" rx="125" ry="43" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1614" cy="585" rx="4" ry="33" fill="#dc2626" opacity="0.85"/>
+      <text  x="1725" y="571.25" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1725" dy="0">Inspect customer</tspan><tspan x="1725" dy="27.5">bookings</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1995" cy="585" rx="125" ry="43" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1884" cy="585" rx="4" ry="33" fill="#dc2626" opacity="0.85"/>
+      <text  x="1995" y="585" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1995" dy="0">Update booking status</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1725" cy="715" rx="125" ry="43" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1614" cy="715" rx="4" ry="33" fill="#dc2626" opacity="0.85"/>
+      <text  x="1725" y="701.25" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1725" dy="0">Move or upgrade</tspan><tspan x="1725" dy="27.5">booking room</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1995" cy="715" rx="125" ry="43" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1884" cy="715" rx="4" ry="33" fill="#dc2626" opacity="0.85"/>
+      <text  x="1995" y="715" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1995" dy="0">Manage add-on services</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1725" cy="845" rx="125" ry="43" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1614" cy="845" rx="4" ry="33" fill="#dc2626" opacity="0.85"/>
+      <text  x="1725" y="831.25" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1725" dy="0">Manage homepage</tspan><tspan x="1725" dy="27.5">content</tspan></text>
+    </g>
+
+    <g>
+      <ellipse cx="1995" cy="845" rx="125" ry="43" fill="#ffffff" stroke="#334155" stroke-width="2.4"/>
+      <ellipse cx="1884" cy="845" rx="4" ry="33" fill="#dc2626" opacity="0.85"/>
+      <text  x="1995" y="845" text-anchor="middle" font-size="22" font-weight="650" fill="#0f172a" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1995" dy="0">View revenue reports</tspan></text>
+    </g>
+<line x1="283" y1="345" x2="430" y2="330" stroke="#94a3b8" stroke-width="2.5" opacity="1"  />
+<line x1="283" y1="345" x2="430" y2="450" stroke="#94a3b8" stroke-width="2.5" opacity="1"  />
+<line x1="283" y1="780" x2="430" y2="740" stroke="#a78bfa" stroke-width="2.5" opacity="1"  />
+<line x1="283" y1="780" x2="430" y2="860" stroke="#a78bfa" stroke-width="2.5" opacity="1"  />
+<line x1="283" y1="780" x2="980" y2="590" stroke="#0f766e" stroke-width="2.5" opacity="0.55"  />
+<line x1="283" y1="780" x2="990" y2="1050" stroke="#ea580c" stroke-width="2.5" opacity="0.55"  />
+<line x1="2278" y1="380" x2="2115" y2="330" stroke="#dc2626" stroke-width="2.5" opacity="0.7"  />
+<line x1="2278" y1="380" x2="2115" y2="585" stroke="#dc2626" stroke-width="2.5" opacity="0.5"  />
+<line x1="2278" y1="380" x2="2115" y2="845" stroke="#dc2626" stroke-width="2.5" opacity="0.5"  />
+<line x1="2278" y1="855" x2="795" y2="965" stroke="#d97706" stroke-width="2.5" opacity="0.55"  />
+<line x1="2278" y1="855" x2="1370" y2="1050" stroke="#d97706" stroke-width="2.5" opacity="0.55"  />
+<line x1="2278" y1="1145" x2="1395" y2="850" stroke="#059669" stroke-width="2.5" opacity="0.55"  />
+<polyline points="1118,370 1118,410" fill="none" stroke="#0f766e" stroke-width="2.5" opacity="0.75" stroke-dasharray="7 7" marker-end="url(#arrow)"/>
+<polyline points="1340,370 1340,410" fill="none" stroke="#0f766e" stroke-width="2.5" opacity="0.75" stroke-dasharray="7 7" marker-end="url(#arrow)"/>
+<polyline points="1340,635 1340,685" fill="none" stroke="#0f766e" stroke-width="2.5" opacity="0.75" stroke-dasharray="7 7" marker-end="url(#arrow)"/>
+<polyline points="1230,775 1230,810" fill="none" stroke="#0f766e" stroke-width="2.5" opacity="0.75" stroke-dasharray="7 7" marker-end="url(#arrow)"/>
+<polyline points="1340,1095 1340,1135" fill="none" stroke="#ea580c" stroke-width="2.5" opacity="0.75" stroke-dasharray="7 7" marker-end="url(#arrow)"/>
+
+    <g>
+      <rect x="1110" y="1328" width="340" height="48" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" opacity="1" />
+      <line x1="1140" y1="1352" x2="1205" y2="1352" stroke="#64748b" stroke-width="2.5"/>
+      <text  x="1235" y="1358" text-anchor="start" font-size="18" font-weight="600" fill="#475569" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1235" dy="0">actor association</tspan></text>
+      <line x1="1365" y1="1352" x2="1430" y2="1352" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="7 7" marker-end="url(#arrow)"/>
+      <text  x="1462" y="1358" text-anchor="start" font-size="18" font-weight="600" fill="#475569" font-family="Inter, Segoe UI, Arial, sans-serif"><tspan x="1462" dy="0">include</tspan></text>
+    </g>
+  
+</svg>

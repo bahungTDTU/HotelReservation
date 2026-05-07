@@ -1,0 +1,33 @@
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/*.tsbuildinfo
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+
+# Backend build output
+backend/target/
+backend/.mvn/
+backend/*.log
+
+# Generated verification renders
+outputs/*-render/
+outputs/*contact-sheet.png
+outputs/*-check.png
+outputs/main.log
+
+# Logs and local tooling
+*.log
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db

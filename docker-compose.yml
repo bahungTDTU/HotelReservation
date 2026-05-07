@@ -1,0 +1,107 @@
+# Author: Nguyen Ba Hung (523K0006) - Module: Infrastructure & Core Backend
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: global-hotel-sqlserver
+    environment:
+      ACCEPT_EULA: ${ACCEPT_EULA:-Y}
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:-YourStrong!Passw0rd}
+      MSSQL_PID: ${MSSQL_PID:-Developer}
+    ports:
+      - "${SQLSERVER_PORT:-1433}:1433"
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+    restart: unless-stopped
+
+  sqlserver-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: global-hotel-sqlserver-init
+    depends_on:
+      sqlserver:
+        condition: service_started
+    environment:
+      ACCEPT_EULA: ${ACCEPT_EULA:-Y}
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:-YourStrong!Passw0rd}
+      MSSQL_PID: ${MSSQL_PID:-Developer}
+    volumes:
+      - ./db/sql:/init
+    entrypoint: ["/bin/bash", "-lc"]
+    command: >
+      "until /opt/mssql-tools18/bin/sqlcmd -C -S sqlserver -U sa -P \"$${MSSQL_SA_PASSWORD}\" -Q 'SELECT 1' >/dev/null 2>&1 ||
+      /opt/mssql-tools/bin/sqlcmd -S sqlserver -U sa -P \"$${MSSQL_SA_PASSWORD}\" -Q 'SELECT 1' >/dev/null 2>&1; do
+        echo 'Waiting for SQL Server...'; sleep 5;
+      done;
+      DB_STATE=$$(
+        /opt/mssql-tools18/bin/sqlcmd -C -h -1 -W -S sqlserver -U sa -P \"$${MSSQL_SA_PASSWORD}\" -Q \"SET NOCOUNT ON; SELECT CASE WHEN DB_ID('HotelReservationDB') IS NULL THEN 'missing' ELSE 'ready' END\" 2>/dev/null ||
+        /opt/mssql-tools/bin/sqlcmd -h -1 -W -S sqlserver -U sa -P \"$${MSSQL_SA_PASSWORD}\" -Q \"SET NOCOUNT ON; SELECT CASE WHEN DB_ID('HotelReservationDB') IS NULL THEN 'missing' ELSE 'ready' END\"
+      );
+      if echo \"$$DB_STATE\" | grep -qi missing; then
+        echo 'Initializing HotelReservationDB...';
+        /opt/mssql-tools18/bin/sqlcmd -C -S sqlserver -U sa -P \"$${MSSQL_SA_PASSWORD}\" -i /init/init.sql ||
+        /opt/mssql-tools/bin/sqlcmd -S sqlserver -U sa -P \"$${MSSQL_SA_PASSWORD}\" -i /init/init.sql;
+      else
+        echo 'Database already initialized. Skipping SQL bootstrap.';
+      fi"
+    restart: "no"
+
+  mongo:
+    image: mongo:latest
+    container_name: global-hotel-mongo
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    volumes:
+      - mongo_data:/data/db
+      - ./db/mongo:/docker-entrypoint-initdb.d
+    environment:
+      MONGO_INITDB_DATABASE: hotel_reservation
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: global-hotel-backend
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SERVER_PORT: 8080
+      SPRING_DATASOURCE_URL: jdbc:sqlserver://sqlserver:1433;databaseName=HotelReservationDB;encrypt=true;trustServerCertificate=true
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-sa}
+      SPRING_DATASOURCE_PASSWORD: ${MSSQL_SA_PASSWORD:-YourStrong!Passw0rd}
+      SPRING_DATA_MONGODB_URI: ${SPRING_DATA_MONGODB_URI:-mongodb://mongo:27017/hotel_reservation}
+      APP_JWT_SECRET: ${APP_JWT_SECRET:-global-hotel-reservation-super-secret-key-2026}
+      SPRING_MAIL_HOST: ${SPRING_MAIL_HOST:-smtp.gmail.com}
+      SPRING_MAIL_PORT: ${SPRING_MAIL_PORT:-587}
+      SPRING_MAIL_USERNAME: "${SMTP_USERNAME:-}"
+      SPRING_MAIL_PASSWORD: "${SMTP_PASSWORD:-}"
+      APP_MAIL_FROM: ${APP_MAIL_FROM:-no-reply@globalhotel.local}
+      APP_MAIL_DELIVERY_MODE: ${APP_MAIL_DELIVERY_MODE:-log}
+      APP_VERIFICATION_OTP_EXPIRY_MINUTES: ${APP_VERIFICATION_OTP_EXPIRY_MINUTES:-10}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    depends_on:
+      sqlserver-init:
+        condition: service_completed_successfully
+      mongo:
+        condition: service_started
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: global-hotel-frontend
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8080/api}
+      INTERNAL_API_BASE_URL: ${INTERNAL_API_BASE_URL:-http://backend:8080/api}
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      backend:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  sqlserver_data:
+  mongo_data:
