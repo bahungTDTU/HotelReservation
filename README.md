@@ -58,12 +58,8 @@ The project implements the required advanced database behavior:
 - `backend/` - Spring Boot REST API and business logic
 - `db/sql/` - SQL Server schema, seed data, trigger, and initialization scripts
 - `db/mongo/` - MongoDB seed scripts
-- `artifacts/` - report screenshots used by `main.tex`
-- `outputs/` - final report/supporting generated deliverables
 - `docker-compose.yml` - full local stack orchestration
 - `.env.example` - environment template for Docker Compose
-- `AI_AUDIT_LOG.md` - AI usage and verification summary
-- `AGENTS.md` - operating notes for future coding-agent sessions
 
 ## Prerequisites
 
@@ -266,10 +262,8 @@ docker compose up --build -d
 
 Use the full reset only when you intentionally want to delete local SQL/Mongo data.
 
-## Submission Notes
+## Repository Hygiene
 
 - The source repo should not include generated dependency/build folders such as `frontend/node_modules`, `frontend/.next`, or `backend/target`.
 - Keep `.env` private and commit only `.env.example`.
-- `outputs/main.pdf` is the final report artifact.
-- `main.tex`, `assets/tdtu-logo.png`, `artifacts/`, and `outputs/payment-gateway-smoke.png` support report recompilation.
-- `AI_AUDIT_LOG.md` summarizes AI-assisted work and verification.
+- Report, audit, handoff, and generated evidence files are intentionally ignored so the public GitHub repository stays focused on runnable source code.
