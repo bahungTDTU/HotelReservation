@@ -3,6 +3,20 @@
 .env.*
 !.env.example
 
+# Local handoff, report, and audit files
+AGENTS.md
+agent.md
+MEMORY.md
+memory.md
+AI_AUDIT_LOG.md
+main.tex
+report.tex
+Final Assignment Hand-in Requirements  Rubric.pdf
+Final Group Assignment Detailed Topics (1).pdf
+artifacts/
+assets/
+outputs/
+
 # Frontend dependencies and build output
 frontend/node_modules/
 frontend/.next/
