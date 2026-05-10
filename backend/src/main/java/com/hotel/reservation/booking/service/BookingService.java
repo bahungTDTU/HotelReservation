@@ -29,14 +29,17 @@ import com.hotel.reservation.shared.exception.BadRequestException;
 import com.hotel.reservation.shared.exception.ConflictException;
 import com.hotel.reservation.shared.exception.ResourceNotFoundException;
 import com.hotel.reservation.shared.exception.RoomUnavailableException;
+import com.hotel.reservation.shared.mail.OtpEmailTemplate;
+import jakarta.mail.MessagingException;
+import jakarta.mail.internet.MimeMessage;
 import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.CannotAcquireLockException;
 import org.springframework.mail.MailException;
-import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -395,28 +398,22 @@ public class BookingService {
             return;
         }
 
-        SimpleMailMessage message = new SimpleMailMessage();
-        message.setFrom(mailFrom);
-        message.setTo(customer.getEmail());
-        message.setSubject("Global Hotel - Ma OTP huy dat phong");
-        message.setText("""
-                Xin chao %s,
-
-                Ma OTP xac nhan huy dat phong #%d cua ban la: %s
-                Phi huy du kien la %s VND. Ma nay het han sau %d phut.
-
-                Neu ban khong yeu cau huy phong, vui long bo qua email nay.
-                """.formatted(
-                customer.getFullName(),
-                booking.getBookingId(),
-                otp,
-                cancellationFee.toPlainString(),
-                otpExpiryMinutes
-        ));
-
         try {
+            OtpEmailTemplate.Content content = OtpEmailTemplate.bookingCancellation(
+                    customer.getFullName(),
+                    booking.getBookingId(),
+                    otp,
+                    cancellationFee,
+                    otpExpiryMinutes
+            );
+            MimeMessage message = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+            helper.setFrom(mailFrom);
+            helper.setTo(customer.getEmail());
+            helper.setSubject("Global Hotel - Ma OTP huy dat phong");
+            helper.setText(content.plainText(), content.htmlText());
             mailSender.send(message);
-        } catch (MailException ex) {
+        } catch (MessagingException | MailException ex) {
             throw new ConflictException("Cannot send cancellation OTP right now. Please check SMTP configuration.");
         }
     }

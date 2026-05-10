@@ -42,19 +42,6 @@ function normalizeAuthMessage(message: string, mode: "login" | "register", langu
   return message;
 }
 
-function getSafeRedirectPath() {
-  if (typeof window === "undefined") {
-    return null;
-  }
-
-  const redirect = new URLSearchParams(window.location.search).get("redirect");
-  if (!redirect || !redirect.startsWith("/") || redirect.startsWith("//") || redirect.startsWith("/login")) {
-    return null;
-  }
-
-  return redirect;
-}
-
 export function AuthPanel() {
   const router = useRouter();
   const { language } = useLanguage();
@@ -127,8 +114,7 @@ export function AuthPanel() {
       window.dispatchEvent(new Event("auth-changed"));
       setMessage(mode === "login" ? copy.loginSuccess(data.fullName) : copy.registerSuccess(data.fullName));
       setTone("success");
-      const redirectPath = mode === "login" ? getSafeRedirectPath() : null;
-      router.push(data.role === "ADMIN" ? "/admin" : redirectPath ?? "/account");
+      router.push(data.role === "ADMIN" ? "/admin" : mode === "login" ? "/" : "/account");
     } catch (error) {
       const fallback = mode === "register"
         ? copy.registerFallback

@@ -202,6 +202,24 @@ function translateBookingError(message: string, language: "vi" | "en") {
   return message;
 }
 
+function isAvailabilityConflict(status: number, code: unknown, message: unknown) {
+  const normalizedCode = String(code ?? "").trim().toUpperCase();
+  const normalizedMessage = String(message ?? "").trim().toLowerCase();
+
+  return (
+    normalizedCode === "ROOM_UNAVAILABLE" ||
+    (
+      status === 409 &&
+      (
+        normalizedMessage.includes("already booked") ||
+        normalizedMessage.includes("not available") ||
+        normalizedMessage.includes("unavailable") ||
+        normalizedMessage.includes("being processed")
+      )
+    )
+  );
+}
+
 export function BookingButton({ roomIds, totalPrice, checkInDate, checkOutDate, selectedServices = [], reviewSummary, disabled = false, disabledReason = null, label, onBooked }: Props) {
   const router = useRouter();
   const { language } = useLanguage();
@@ -212,6 +230,7 @@ export function BookingButton({ roomIds, totalPrice, checkInDate, checkOutDate, 
   const [confirmation, setConfirmation] = useState<BookingSuccessPayload | null>(null);
   const [hasToken, setHasToken] = useState(false);
   const [reviewOpen, setReviewOpen] = useState(false);
+  const [availabilityConflictOpen, setAvailabilityConflictOpen] = useState(false);
 
   const defaultLabel = language === "vi" ? "Đặt các phòng đã chọn" : "Book selected rooms";
   const loadingLabel = language === "vi" ? "Đang đặt phòng..." : "Booking...";
@@ -245,6 +264,14 @@ export function BookingButton({ roomIds, totalPrice, checkInDate, checkOutDate, 
   const paymentRedirectError = language === "vi"
     ? "Booking đã được xác nhận nhưng chưa thể mở cổng thanh toán. Vui lòng vào lịch sử đặt phòng để kiểm tra."
     : "The booking was confirmed, but the payment gateway could not be opened. Please check your booking history.";
+  const availabilityConflictTitle = language === "vi" ? "Phòng không còn trống" : "Room no longer available";
+  const availabilityConflictMessage = language === "vi"
+    ? "Đã có người đặt phòng này. Vui lòng chọn phòng khác."
+    : "Another guest has already booked this room. Please choose another room.";
+  const availabilityConflictBody = language === "vi"
+    ? "Danh sách phòng trống đã được làm mới để bạn chọn lại theo hạng phòng còn khả dụng."
+    : "The available room list has been refreshed so you can choose another available room type.";
+  const chooseAnotherRoomLabel = language === "vi" ? "Chọn phòng khác" : "Choose another room";
   const groupedConfirmedBookings = groupConfirmedBookings(confirmedBookings);
   const confirmationCodes = confirmedBookings
     .map((booking) => booking.bookingId)
@@ -284,6 +311,7 @@ export function BookingButton({ roomIds, totalPrice, checkInDate, checkOutDate, 
 
     setError(null);
     setSuccess(null);
+    setAvailabilityConflictOpen(false);
     setReviewOpen(true);
   };
 
@@ -400,6 +428,15 @@ export function BookingButton({ roomIds, totalPrice, checkInDate, checkOutDate, 
           setHasToken(false);
           window.dispatchEvent(new Event("auth-changed"));
           redirectToLogin();
+          return;
+        }
+
+        if (isAvailabilityConflict(bookingResponse.status, responsePayload?.code, responsePayload?.message ?? responsePayload?.error)) {
+          setError(availabilityConflictMessage);
+          setAvailabilityConflictOpen(true);
+          if (onBooked) {
+            await Promise.resolve(onBooked({})).catch(() => undefined);
+          }
           return;
         }
 
@@ -573,6 +610,36 @@ export function BookingButton({ roomIds, totalPrice, checkInDate, checkOutDate, 
             </div>
               </div>
             </div>
+          </div>
+        </div>,
+        document.body
+      )}
+      {availabilityConflictOpen && createPortal(
+        <div
+          className="fixed inset-0 z-[110] grid place-items-center bg-slate-950/70 px-4 py-6 backdrop-blur-sm"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="booking-conflict-title"
+        >
+          <div className="w-full max-w-md rounded-[2rem] border border-rose-100 bg-white p-6 text-slate-900 shadow-[0_30px_120px_rgba(15,23,42,0.42)]">
+            <div className="grid h-12 w-12 place-items-center rounded-full bg-rose-100 text-2xl font-bold text-rose-700">
+              !
+            </div>
+            <h2 id="booking-conflict-title" className="mt-5 text-2xl font-semibold text-slate-950">
+              {availabilityConflictTitle}
+            </h2>
+            <p className="mt-3 text-base font-semibold leading-7 text-rose-700">{availabilityConflictMessage}</p>
+            <p className="mt-2 text-sm leading-6 text-slate-600">{availabilityConflictBody}</p>
+            <button
+              type="button"
+              onClick={() => {
+                setAvailabilityConflictOpen(false);
+                setError(null);
+              }}
+              className="mt-6 w-full rounded-2xl bg-[#0f172a] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0f766e]"
+            >
+              {chooseAnotherRoomLabel}
+            </button>
           </div>
         </div>,
         document.body

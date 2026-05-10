@@ -20,6 +20,7 @@ type CustomerProfile = {
 type FeedbackTone = "success" | "error";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://localhost:8080/api";
+const OTP_RESEND_COOLDOWN_SECONDS = 60;
 
 function normalizeAccountMessage(message: string, language: "vi" | "en") {
   const normalized = message.trim().toLowerCase();
@@ -58,6 +59,7 @@ export default function AccountPage() {
   const [saving, setSaving] = useState(false);
   const [sendingOtp, setSendingOtp] = useState(false);
   const [verifyingOtp, setVerifyingOtp] = useState(false);
+  const [otpCooldownRemaining, setOtpCooldownRemaining] = useState(0);
   const [message, setMessage] = useState<string | null>(null);
   const [tone, setTone] = useState<FeedbackTone>("success");
 
@@ -86,6 +88,7 @@ export default function AccountPage() {
         otpDescription: "Hệ thống sẽ gửi mã gồm 6 chữ số tới email hiện tại của bạn.",
         sendOtp: "Gửi OTP",
         sendingOtp: "Đang gửi OTP...",
+        sendOtpCooldown: (seconds: number) => `Gửi lại sau ${seconds}s`,
         otpPlaceholder: "Nhập mã OTP 6 số",
         confirmOtp: "Xác minh tài khoản",
         verifyingOtp: "Đang xác minh...",
@@ -119,6 +122,7 @@ export default function AccountPage() {
         otpDescription: "The system sends a 6-digit code to your current email address.",
         sendOtp: "Send OTP",
         sendingOtp: "Sending OTP...",
+        sendOtpCooldown: (seconds: number) => `Send again in ${seconds}s`,
         otpPlaceholder: "Enter 6-digit OTP",
         confirmOtp: "Verify account",
         verifyingOtp: "Verifying...",
@@ -207,6 +211,18 @@ export default function AccountPage() {
     loadProfile();
   }, []);
 
+  useEffect(() => {
+    if (otpCooldownRemaining <= 0) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setOtpCooldownRemaining((current) => Math.max(0, current - 1));
+    }, 1000);
+
+    return () => window.clearTimeout(timer);
+  }, [otpCooldownRemaining]);
+
   const saveProfile = async () => {
     setSaving(true);
     setMessage(null);
@@ -217,6 +233,9 @@ export default function AccountPage() {
         body: JSON.stringify({ email: form.email, phone: form.phone })
       });
       applyProfile(data as CustomerProfile);
+      if (emailChanged) {
+        setOtpCooldownRemaining(OTP_RESEND_COOLDOWN_SECONDS);
+      }
       setMessage(emailChanged ? copy.profileSavedEmailChanged : copy.profileSaved);
       setTone("success");
     } catch (error) {
@@ -232,10 +251,15 @@ export default function AccountPage() {
   };
 
   const sendOtp = async () => {
+    if (sendingOtp || otpCooldownRemaining > 0) {
+      return;
+    }
+
     setSendingOtp(true);
     setMessage(null);
     try {
       await requestWithAuth("/auth/verification/send", { method: "POST" });
+      setOtpCooldownRemaining(OTP_RESEND_COOLDOWN_SECONDS);
       setMessage(copy.otpSent);
       setTone("success");
     } catch (error) {
@@ -260,6 +284,7 @@ export default function AccountPage() {
       });
       applyProfile(data as CustomerProfile);
       setOtp("");
+      setOtpCooldownRemaining(0);
       setMessage(copy.otpConfirmed);
       setTone("success");
     } catch (error) {
@@ -390,10 +415,14 @@ export default function AccountPage() {
                   <button
                     type="button"
                     onClick={sendOtp}
-                    disabled={sendingOtp}
+                    disabled={sendingOtp || otpCooldownRemaining > 0}
                     className="rounded-2xl border border-[#0f766e] px-4 py-3 text-sm font-semibold text-[#0f766e] transition hover:bg-[#ecfeff] disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    {sendingOtp ? copy.sendingOtp : copy.sendOtp}
+                    {sendingOtp
+                      ? copy.sendingOtp
+                      : otpCooldownRemaining > 0
+                        ? copy.sendOtpCooldown(otpCooldownRemaining)
+                        : copy.sendOtp}
                   </button>
                   <input
                     className="w-full rounded-2xl border border-slate-200 px-4 py-3 tracking-[0.3em] outline-none transition focus:border-[#0f766e] focus:ring-2 focus:ring-[#99f6e4]"
