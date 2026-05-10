@@ -3,12 +3,15 @@ package com.hotel.reservation.auth.service;
 import com.hotel.reservation.auth.entity.Customer;
 import com.hotel.reservation.shared.exception.BadRequestException;
 import com.hotel.reservation.shared.exception.ConflictException;
+import com.hotel.reservation.shared.mail.OtpEmailTemplate;
+import jakarta.mail.MessagingException;
+import jakarta.mail.internet.MimeMessage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.MailException;
-import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -57,23 +60,17 @@ public class EmailVerificationService {
             return expiresAt;
         }
 
-        SimpleMailMessage message = new SimpleMailMessage();
-        message.setFrom(mailFrom);
-        message.setTo(customer.getEmail());
-        message.setSubject("Global Hotel - Ma OTP xac minh tai khoan");
-        message.setText("""
-                Xin chao %s,
-
-                Ma OTP xac minh tai khoan Global Hotel cua ban la: %s
-                Ma nay het han sau %d phut.
-
-                Neu ban khong yeu cau xac minh, vui long bo qua email nay.
-                """.formatted(customer.getFullName(), otp, expiryMinutes));
-
         try {
+            OtpEmailTemplate.Content content = OtpEmailTemplate.accountVerification(customer.getFullName(), otp, expiryMinutes);
+            MimeMessage message = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+            helper.setFrom(mailFrom);
+            helper.setTo(customer.getEmail());
+            helper.setSubject("Global Hotel - Ma OTP xac minh tai khoan");
+            helper.setText(content.plainText(), content.htmlText());
             mailSender.send(message);
             return expiresAt;
-        } catch (MailException ex) {
+        } catch (MessagingException | MailException ex) {
             customer.setEmailVerificationCodeHash(null);
             customer.setEmailVerificationExpiresAt(null);
             customer.setEmailVerificationRequestedAt(null);
